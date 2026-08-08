@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        brandYellow: '#f4c724',
+                        darkGray: '#4a4d52',
+                        brandBlue: '#1da1f2',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body, html {
+            background-color: #f4c724;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        /* 3D Drop Shadow Utilities */
+        .text-3d {
+            text-shadow: 2px 4px 6px rgba(0,0,0,0.15);
+        }
+        
+        .z-shadow {
+            text-shadow: 4px 6px 8px rgba(0,0,0,0.25);
+        }
+
+        .mouth-hole {
+            box-shadow: inset 0px 10px 15px rgba(0,0,0,0.8), 0 8px 12px rgba(0,0,0,0.15);
+            border: 8px solid #deab0d;
+        }
+
+        /* Page Curl Illusion */
+        .page-curl {
+            background: linear-gradient(135deg, #e6e6e6 0%, #ffffff 40%, #cccccc 100%);
+            box-shadow: -6px -6px 15px rgba(0,0,0,0.15);
+        }
+
+        /* Zzz Floating Animation */
+        @keyframes floatZ {
+            0% { transform: translateY(0) scale(1) rotate(var(--rot)); opacity: var(--op); }
+            50% { transform: translateY(-20px) scale(1.1) rotate(calc(var(--rot) + 5deg)); opacity: calc(var(--op) - 0.2); }
+            100% { transform: translateY(0) scale(1) rotate(var(--rot)); opacity: var(--op); }
+        }
+
+        .z-float-1 { --rot: 12deg; --op: 1; animation: floatZ 3s ease-in-out infinite; }
+        .z-float-2 { --rot: -6deg; --op: 0.9; animation: floatZ 4s ease-in-out infinite 0.5s; }
+        .z-float-3 { --rot: 12deg; --op: 0.7; animation: floatZ 3.5s ease-in-out infinite 1s; }
+
+        /* Breathing Animation */
+        @keyframes breathe {
+            0%, 100% { transform: scaleY(1); }
+            50% { transform: scaleY(1.05); }
+        }
+
+        .mouth-breathe {
+            animation: breathe 3s ease-in-out infinite;
+            transform-origin: center;
+        }
+
+        /* Drool Animation */
+        @keyframes drool-stream {
+            0% { height: 15px; opacity: 1; }
+            35% { height: 45px; opacity: 1; }
+            45% { height: 50px; opacity: 0; }
+            100% { opacity: 0; height: 15px; }
+        }
+
+        @keyframes drool-drop {
+            0%, 30% { transform: translateY(0) scale(0); opacity: 0; }
+            40% { transform: translateY(0) scale(1); opacity: 1; }
+            65% { transform: translateY(35px) scale(1); opacity: 0; }
+            100% { transform: translateY(0) scale(0); opacity: 0; }
+        }
+
+        .drool-stream-anim {
+            animation: drool-stream 3s ease-in-out infinite;
+        }
+
+        .drool-drop-anim {
+            animation: drool-drop 3s ease-in-out infinite;
+        }
+
+        /* Eye Snore Twich */
+        @keyframes snore-twitch {
+            0%, 100% { transform: scale(1) translateY(0); }
+            50% { transform: scale(1.02) translateY(-2px); }
+        }
+
+        .eye-twitch {
+            animation: snore-twitch 3s ease-in-out infinite;
+        }
+
+        /* Responsive Background Gradient only for Desktop */
+        @media (min-width: 768px) {
+            body {
+                background: radial-gradient(circle at top left, #df7d2a, #f4c724 60%, #e09f18);
+            }
+        }
+    </style>
+</head>
+<body class="flex flex-col md:flex-row md:items-center md:justify-center md:p-8">
+
+    <!-- Main Container (Full screen on mobile, bounded on desktop) -->
+    <div class="w-full min-h-screen md:min-h-[600px] md:max-w-[1000px] md:h-[650px] bg-brandYellow md:rounded-[36px] flex flex-col md:flex-row overflow-hidden shadow-2xl relative">
+        
+        <!-- Top/Left Section: White Card -->
+        <div class="bg-white h-[55vh] md:h-full md:w-1/2 relative flex flex-col pt-8 px-6 text-center z-10" 
+             style="border-bottom-right-radius: 64px;">
+            
+            <!-- Header -->
+            <div class="flex items-center gap-2.5 absolute top-6 left-6 md:top-10 md:left-10">
+                <!-- "Friends for Life" Custom Logo -->
+                <svg width="26" height="26" viewBox="0 0 100 100" class="drop-shadow-md">
+                    <circle cx="50" cy="50" r="50" fill="#f4c724" />
+                    <!-- Left Friend Head -->
+                    <circle cx="34" cy="36" r="9" fill="#fff" />
+                    <!-- Right Friend Head -->
+                    <circle cx="66" cy="36" r="9" fill="#fff" />
+                    <!-- Joined Bodies/Shoulders representing unity -->
+                    <path d="M 18 72 C 18 52, 50 52, 50 72 C 50 52, 82 52, 82 72" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" />
+                </svg>
+                <span class="font-bold text-gray-900 text-sm tracking-wide">Friends for life</span>
+            </div>
+
+            <!-- Content Wrapper (centered) -->
+            <div class="flex-1 flex flex-col items-center justify-center -mt-6">
+                <!-- 404 Stylized Graphic -->
+                <div class="flex items-center justify-center text-7xl md:text-[110px] font-black text-darkGray mb-6 tracking-tighter leading-none">
+                    <!-- First 4 -->
+                    <span class="z-10 text-3d">4</span>
+                    
+                    <!-- Center 0 with face -->
+                    <span class="text-brandBlue transform -rotate-[15deg] inline-flex items-center justify-center relative mx-1 z-20 text-[80px] md:text-[120px] text-3d">
+                        0
+                        <!-- Tiny face inside the 0 -->
+                        <div class="absolute flex flex-col items-center justify-center top-[45%] left-1/2 -translate-x-1/2 -translate-y-1/2">
+                            <div class="flex gap-[2px] text-[10px] md:text-sm text-[#222] font-black tracking-tighter leading-none">
+                                <span>&gt;</span><span>&lt;</span>
+                            </div>
+                            <div class="w-1.5 h-1.5 md:w-2 md:h-2 bg-[#222] rounded-full mt-[1px]"></div>
+                        </div>
+                    </span>
+                    
+                    <!-- Second 4 -->
+                    <span class="transform rotate-[12deg] origin-bottom-left z-10 -ml-1 text-3d">4</span>
+                </div>
+
+                <!-- Text Content -->
+                <h2 class="text-2xl md:text-3xl font-bold mt-2 text-black">Shhhhhh...</h2>
+                <p class="text-xs md:text-sm text-gray-500 mt-3 font-semibold">This page is taking a nap !</p>
+
+                <!-- Contact Developer Text (Non-clickable) -->
+                <div class="mt-12 md:mt-16">
+                    <p class="text-[11px] md:text-xs font-bold text-gray-800 tracking-wider border-b-2 border-brandBlue/30 pb-1">
+                        CONTACT THE DEVELOPER
+                    </p>
+                </div>
+            </div>
+
+            <!-- Page Curl Overlay Element -->
+            <div class="page-curl absolute bottom-0 right-0 w-[64px] h-[64px] md:w-[80px] md:h-[80px] rounded-tl-[24px]" style="border-bottom-right-radius: 64px;"></div>
+        </div>
+
+        <!-- Bottom/Right Section: Yellow Sleeping Face -->
+        <div class="h-[45vh] md:h-full md:w-1/2 bg-brandYellow relative w-full flex items-center justify-center z-0 overflow-hidden">
+            
+            <!-- Floating Zzz -->
+            <div class="absolute right-8 top-10 md:right-16 md:top-20 text-white font-black text-6xl md:text-8xl z-shadow z-float-1 z-20">Z</div>
+            <div class="absolute right-24 top-20 md:right-36 md:top-40 text-white/90 font-black text-5xl md:text-7xl z-shadow z-float-2 z-10">z</div>
+            <div class="absolute right-36 top-32 md:right-56 md:top-60 text-white/70 font-black text-4xl md:text-6xl z-shadow z-float-3 z-0">z</div>
+
+            <div class="relative w-full h-full flex flex-col items-center justify-center">
+                
+                <!-- Eyes -->
+                <div class="flex gap-8 md:gap-12 -mt-10 md:mt-16 eye-twitch">
+                    <!-- Left Eye Group -->
+                    <div class="relative flex flex-col items-center">
+                        <!-- Eyebrow -->
+                        <svg width="60" height="25" class="absolute -top-7 drop-shadow-[0_4px_3px_rgba(0,0,0,0.3)] z-10 md:scale-125 md:-top-10">
+                            <path d="M 8,20 Q 30,5 52,20" fill="none" stroke="#1f1f21" stroke-width="11" stroke-linecap="round"/>
+                        </svg>
+                        <!-- Eye Bulge -->
+                        <div class="w-[80px] h-[80px] md:w-[110px] md:h-[110px] rounded-full bg-brandYellow shadow-[6px_8px_14px_rgba(180,140,0,0.6),-4px_-4px_10px_rgba(255,255,255,0.6)] relative flex items-center justify-center">
+                            <!-- Closed Eye Line -->
+                            <svg width="65" height="20" class="absolute drop-shadow-[0_2px_1px_rgba(0,0,0,0.2)] md:scale-125">
+                                <path d="M 5,8 Q 32.5,15 60,8" fill="none" stroke="#1f1f21" stroke-width="10" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Right Eye Group -->
+                    <div class="relative flex flex-col items-center">
+                        <!-- Eyebrow -->
+                        <svg width="60" height="25" class="absolute -top-7 drop-shadow-[0_4px_3px_rgba(0,0,0,0.3)] z-10 md:scale-125 md:-top-10">
+                            <path d="M 8,20 Q 30,5 52,20" fill="none" stroke="#1f1f21" stroke-width="11" stroke-linecap="round"/>
+                        </svg>
+                        <!-- Eye Bulge -->
+                        <div class="w-[80px] h-[80px] md:w-[110px] md:h-[110px] rounded-full bg-brandYellow shadow-[6px_8px_14px_rgba(180,140,0,0.6),-4px_-4px_10px_rgba(255,255,255,0.6)] relative flex items-center justify-center">
+                            <!-- Closed Eye Line -->
+                            <svg width="65" height="20" class="absolute drop-shadow-[0_2px_1px_rgba(0,0,0,0.2)] md:scale-125">
+                                <path d="M 5,8 Q 32.5,15 60,8" fill="none" stroke="#1f1f21" stroke-width="10" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3D Mouth & Drool -->
+                <div class="mt-8 md:mt-16 relative mouth-breathe z-10">
+                    <!-- 3D Lip -->
+                    <div class="w-[75px] h-[95px] md:w-[100px] md:h-[120px] rounded-[45px] bg-brandYellow shadow-[8px_12px_18px_rgba(180,140,0,0.5),-4px_-4px_10px_rgba(255,255,255,0.5)] flex items-center justify-center relative">
+                        <!-- Mouth Hole -->
+                        <div class="w-[35px] h-[55px] md:w-[45px] md:h-[70px] bg-[#111] rounded-[30px] shadow-[inset_0_12px_15px_rgba(0,0,0,1)] relative">
+                            
+                            <!-- Drool Elements -->
+                            <!-- Stream -->
+                            <div class="absolute top-[50%] left-1/2 -translate-x-1/2 w-3 md:w-4 bg-gradient-to-b from-blue-100 to-blue-300 rounded-full drop-shadow-[0_4px_4px_rgba(0,0,0,0.2)] border-x border-b border-white/60 drool-stream-anim origin-top z-20"></div>
+                            <!-- Separated Drop -->
+                            <div class="absolute -bottom-8 md:-bottom-12 left-1/2 -translate-x-1/2 w-3.5 h-4 md:w-4.5 md:h-5 bg-gradient-to-b from-blue-100 to-blue-400 rounded-full drop-shadow-md border border-white/60 drool-drop-anim origin-top z-20"></div>
+                            
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
